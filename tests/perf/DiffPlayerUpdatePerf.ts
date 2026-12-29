@@ -149,8 +149,7 @@ function diffPlayerUpdateBefore(
     "lastDeleteUnitTick",
     prev.lastDeleteUnitTick === next.lastDeleteUnitTick,
   );
-  setIfDifferent("digInTile", prev.digInTile === next.digInTile
-  );
+  setIfDifferent("digInTile", prev.digInTile === next.digInTile);
   setIfDifferent("isLobbyCreator", prev.isLobbyCreator === next.isLobbyCreator);
   setIfDifferent("allies", numberArrayEqual(prev.allies, next.allies));
   setIfDifferent("targets", numberArrayEqual(prev.targets, next.targets));

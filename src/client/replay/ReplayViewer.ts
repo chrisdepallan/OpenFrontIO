@@ -144,6 +144,7 @@ async function openPlayback(
     allianceDuration: config.allianceDuration(),
     doomsdayClockWarnTicks:
       config.doomsdayClockConfig().warnSeconds * TICKS_PER_SECOND,
+    digInRange: config.digInRange(),
   });
   return { config, playback };
 }
