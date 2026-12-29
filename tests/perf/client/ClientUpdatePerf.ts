@@ -194,6 +194,7 @@ function createGlStub() {
     applyBonusEvents: noop("applyBonusEvents"),
     updateAttackRings: noop("updateAttackRings"),
     updateNukeTelegraphs: noop("updateNukeTelegraphs"),
+    updateDigIns: noop("updateDigIns"),
     updateNames: (names: ReadonlyMap<string, unknown>) => {
       bump("updateNames");
       namesSeen += names.size;

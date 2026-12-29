@@ -23,6 +23,7 @@ import {
   type GameUpdateViewData,
 } from "@openfront/engine-api/game/GameUpdates";
 import { computeAllianceClusters } from "../render/frame/derive/AllianceClusters";
+import { extractDigIns } from "../render/frame/derive/DigIns";
 import { extractNukeTelegraphs } from "../render/frame/derive/NukeTelegraphs";
 import { computePlayerStatus } from "../render/frame/derive/PlayerStatus";
 import { buildRelationMatrix } from "../render/frame/derive/RelationMatrix";
@@ -52,6 +53,7 @@ import { RailroadEventKind } from "./codec/ReplayTypes";
 export interface ReplayRules {
   allianceDuration: number;
   doomsdayClockWarnTicks: number;
+  digInRange: number;
 }
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
@@ -124,6 +126,7 @@ export class ReplayFrameBuilder {
       relationsDirty: false,
       allianceClusters: new Map(),
       nukeTelegraphs: [],
+      digIns: [],
       attackRings: [],
       structuresDirty: false,
     };
@@ -241,6 +244,14 @@ export class ReplayFrameBuilder {
       fd.relationSize,
       this.deliveredPlans(f),
       f.tick,
+    );
+    fd.digIns = extractDigIns(
+      f.players,
+      this.header.mapWidth,
+      this.rules.digInRange,
+      0,
+      fd.relationMatrix,
+      fd.relationSize,
     );
     fd.attackRings = []; // local player only
     fd.structuresDirty = this.structuresChanged(f.units);

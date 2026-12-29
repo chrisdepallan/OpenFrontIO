@@ -7,6 +7,7 @@ import {
   SendBoatAttackIntentEvent,
   SendBreakAllianceIntentEvent,
   SendDeleteUnitIntentEvent,
+  SendDigInIntentEvent,
   SendDonateGoldIntentEvent,
   SendDonateTroopsIntentEvent,
   SendEmbargoIntentEvent,
@@ -40,6 +41,10 @@ export class PlayerActionHandler {
         focusTile,
       ),
     );
+  }
+
+  handleDigIn(tile: TileRef) {
+    this.eventBus.emit(new SendDigInIntentEvent(tile));
   }
 
   handleBoatAttack(player: PlayerView, targetTile: TileRef) {

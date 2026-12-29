@@ -3192,6 +3192,8 @@
     "blitz_title": "Blitz",
     "delete_unit_description": "Click to delete the nearest unit",
     "delete_unit_title": "Delete Unit",
+    "dig_in_description": "Send 10% of your troops to hold this area for 20 seconds. Survivors return.",
+    "dig_in_title": "Dig In",
     "upgrade_x": "Upgrade x{amount}"
   },
   "ranked_modal": {
@@ -4263,6 +4265,8 @@
     "cursor_cost_label_label": "Cursor Build Cost",
     "development_only": "Development Only",
     "display_f11_hint": "Press F11 at any time to switch between windowed and borderless.",
+    "dig_in": "Dig In",
+    "dig_in_desc": "Send 10% of your troops to hold the ground around the tile under your cursor for 20 seconds. Attackers lose twice the troops there, and blitzes lose their speed. Needs the Blitzkrieg game setting.",
     "display_missing": "Remembered display not connected — using the primary display",
     "display_mode_borderless": "Borderless",
     "display_mode_desc": "Borderless fills the screen at its native resolution. Windowed keeps a resizable window.",

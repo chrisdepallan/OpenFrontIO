@@ -647,6 +647,11 @@ export class PlayerView implements PlayerLike {
     return this.state.lastDeleteUnitTick;
   }
 
+  /** Centre of the ground they are dug in on, null when they aren't. */
+  digInTile(): TileRef | null {
+    return this.state.digInTile;
+  }
+
   deleteUnitCooldown(): number {
     return (
       Math.max(

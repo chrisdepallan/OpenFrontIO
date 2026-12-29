@@ -67,6 +67,7 @@ import {
   DoBoatAttackEvent,
   DoBreakAllianceEvent,
   DoBlitzAttackEvent,
+  DoDigInEvent,
   DoGroundAttackEvent,
   DoRequestAllianceEvent,
   DoRetaliateAttackEvent,
@@ -125,6 +126,7 @@ import {
   SendAllianceRequestIntentEvent,
   SendAttackIntentEvent,
   SendBoatAttackIntentEvent,
+  SendDigInIntentEvent,
   SendBreakAllianceIntentEvent,
   SendHashEvent,
   SendSpawnIntentEvent,
@@ -1494,6 +1496,7 @@ export class ClientGameRunner {
         this.doGroundAttackUnderCursor(true);
       }
     });
+    this.eventBus.on(DoDigInEvent, () => this.digInUnderCursor());
     this.eventBus.on(DoRetaliateAttackEvent, () =>
       this.doRetaliateAttackMostRecent(),
     );
@@ -1982,6 +1985,17 @@ export class ClientGameRunner {
       .catch((error) => {
         console.warn("Failed to check ground attack actions:", error);
       });
+  }
+
+  private digInUnderCursor(): void {
+    if (!this.gameView.config().blitzkrieg() || this.gameView.inSpawnPhase()) {
+      return;
+    }
+    const tile = this.getTileUnderCursor();
+    const me = this.gameView.myPlayer();
+    if (tile === null || me === null || me.digInTile() !== null) return;
+    if (this.gameView.owner(tile) !== me) return;
+    this.eventBus.emit(new SendDigInIntentEvent(tile));
   }
 
   private doRetaliateAttackMostRecent(): void {

@@ -25,13 +25,16 @@ import type { EngineUnitInfo, Game, Player, Unit } from "../game/Game";
 /** Extra troops a blitz pays per tile, whatever the terrain. */
 const BLITZ_LOSS_MULT = 1.25;
 
+/** Extra troops an attacker pays per tile the defender is dug in on. */
+const DUG_IN_LOSS_MULT = 2;
+
 /**
  * How much faster than an ordinary attack a blitz advances. It is made for
- * open ground: rough terrain slows it, and mountains or a defense post stop
- * the bonus altogether, which is how a defender counters one.
+ * open ground: rough terrain slows it, and mountains, a defense post or a
+ * dug-in defender stop the bonus altogether, which is how one is countered.
  */
-function blitzSpeed(terrain: TerrainType, hasDefensePost: boolean): number {
-  if (hasDefensePost) return 1;
+function blitzSpeed(terrain: TerrainType, isHeld: boolean): number {
+  if (isHeld) return 1;
   switch (terrain) {
     case TerrainType.Plains:
       return 2;
@@ -59,6 +62,8 @@ export interface AttackLogicInput {
   defenderHasDefensePost: boolean;
   /** Fraction of land tiles with fallout, or null if the tile has no fallout. */
   falloutRatio: number | null;
+  /** The defender is dug in here. Adds nothing where a post already defends. */
+  defenderDugIn?: boolean;
   /** The attack is a blitz: a narrow thrust that trades troops for speed. */
   isBlitz?: boolean;
   /** Tiles on the attack front this tick (plus jitter); fixed for the tick. */
@@ -560,6 +565,8 @@ export class EngineConfig extends Config {
     if (defender !== null && input.defenderHasDefensePost) {
       mag *= this.defensePostDefenseBonus();
       tileCost *= this.defensePostSpeedBonus();
+    } else if (defender !== null && input.defenderDugIn) {
+      mag *= DUG_IN_LOSS_MULT;
     }
     if (input.falloutRatio !== null) {
       const fallout = this.falloutDefenseModifier(input.falloutRatio);
@@ -594,7 +601,10 @@ export class EngineConfig extends Config {
     }
     if (input.isBlitz) {
       mag *= BLITZ_LOSS_MULT;
-      tileCost /= blitzSpeed(input.terrain, input.defenderHasDefensePost);
+      tileCost /= blitzSpeed(
+        input.terrain,
+        input.defenderHasDefensePost || (input.defenderDugIn ?? false),
+      );
     }
 
     // Big territories are cheaper and faster to attack from and into, so

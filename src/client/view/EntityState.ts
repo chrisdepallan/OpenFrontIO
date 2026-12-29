@@ -179,6 +179,7 @@ export function playerStateFromUpdate(pu: PlayerUpdate): PlayerState {
     hasSpawned: pu.hasSpawned!,
     spawnTile: pu.spawnTile,
     lastDeleteUnitTick: pu.lastDeleteUnitTick!,
+    digInTile: pu.digInTile ?? null,
     allies: pu.allies!.slice(),
     embargoes: [],
     targets: pu.targets!.slice(),

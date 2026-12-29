@@ -82,6 +82,7 @@ export function fullPlayer(
     spawnTile: 5,
     betrayals: 0,
     lastDeleteUnitTick: -1,
+    digInTile: null,
     isLobbyCreator: false,
     ...overrides,
   };

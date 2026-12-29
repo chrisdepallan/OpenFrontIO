@@ -224,6 +224,7 @@ function queuedIntent(game: Game, p: Player, tick: number): Intent | null {
     { type: "upgrade_structure", unit: UnitType.City, unitId: 1 },
     { type: "move_warship", unitIds: [1], tile: 0 },
     { type: "delete_unit", unitId: 1 },
+    { type: "dig_in", tile: p.spawnTile() ?? 0 },
     {
       type: "quick_chat",
       recipient: other.id(),

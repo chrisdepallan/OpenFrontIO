@@ -290,6 +290,8 @@ export interface PlayerUpdate {
   spawnTile?: TileRef;
   betrayals?: number;
   lastDeleteUnitTick?: Tick;
+  /** Centre of the ground the player is dug in on, null when they aren't. */
+  digInTile?: TileRef | null;
   isLobbyCreator?: boolean;
   /** Scenario nations: a human may be assigned this one. */
   playable?: boolean;

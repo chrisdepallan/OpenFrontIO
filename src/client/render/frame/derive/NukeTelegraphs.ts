@@ -9,11 +9,11 @@ export const TELEGRAPH_FRIENDLY = 1;
 export const TELEGRAPH_ENEMY = 2;
 
 /**
- * Classify a nuke owner relative to the local player:
- * 0 = own nuke, 1 = ally/teammate, 2 = everyone else.
+ * Classify a circle's owner relative to the local player:
+ * 0 = own, 1 = ally/teammate, 2 = everyone else.
  * No local player (replay / spectator) → everything is 2 (enemy color).
  */
-function classifyOwner(
+export function classifyOwner(
   ownerID: number,
   localPlayerID: number,
   relationMatrix: Uint8Array | undefined,

@@ -4,6 +4,7 @@
  *
  * Instanced quads with two concentric circle SDFs (inner filled, outer
  * dashed ring). Similar to SAMRadiusPass but with different aesthetics.
+ * A second instance, styled by `settings.digIn`, marks dug-in ground.
  */
 
 import type { NukeTelegraphData } from "../../types";
@@ -35,7 +36,11 @@ export class NukeTelegraphPass {
   private instanceCount = 0;
   private startTime = performance.now();
 
-  constructor(gl: WebGL2RenderingContext, settings: RenderSettings) {
+  constructor(
+    gl: WebGL2RenderingContext,
+    settings: RenderSettings,
+    private style: "nukeTelegraph" | "digIn" = "nukeTelegraph",
+  ) {
     this.gl = gl;
     this.settings = settings;
     this.program = createProgram(gl, vertSrc, fragSrc, "NukeTelegraphPass");
@@ -124,7 +129,7 @@ export class NukeTelegraphPass {
     if (this.instanceCount === 0) return;
 
     const gl = this.gl;
-    const s = this.settings.nukeTelegraph;
+    const s = this.settings[this.style];
     const time = (performance.now() - this.startTime) / 1000;
 
     gl.useProgram(this.program);

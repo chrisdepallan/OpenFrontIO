@@ -72,6 +72,7 @@ function makeRealisticUpdate(
     spawnTile: 999,
     betrayals: 0,
     lastDeleteUnitTick: 0,
+    digInTile: null,
     isLobbyCreator: false,
     ...overrides,
   };
@@ -147,6 +148,8 @@ function diffPlayerUpdateBefore(
   setIfDifferent(
     "lastDeleteUnitTick",
     prev.lastDeleteUnitTick === next.lastDeleteUnitTick,
+  );
+  setIfDifferent("digInTile", prev.digInTile === next.digInTile
   );
   setIfDifferent("isLobbyCreator", prev.isLobbyCreator === next.isLobbyCreator);
   setIfDifferent("allies", numberArrayEqual(prev.allies, next.allies));

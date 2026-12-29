@@ -98,6 +98,8 @@ export interface PlayerState {
   /** TileRef the player picked as their spawn (undefined if not yet spawned). */
   spawnTile?: number;
   lastDeleteUnitTick: number;
+  /** TileRef the player is dug in around, null when they aren't. */
+  digInTile: number | null;
   allies: number[];
   embargoes: number[];
   targets: number[];
@@ -311,13 +313,13 @@ export interface AttackRingInput {
   unitId: number;
 }
 
-/** In-flight nuke target circle data. */
+/** A circle on the map: a nuke's blast radius, or dug-in ground. */
 export interface NukeTelegraphData {
   x: number;
   y: number;
   innerRadius: number;
   outerRadius: number;
-  /** Launcher vs local player: 0 = self, 1 = ally/teammate, 2 = enemy. */
+  /** Launcher (or defender) vs local player: 0 = self, 1 = ally/teammate, 2 = enemy. */
   relation: number;
 }
 

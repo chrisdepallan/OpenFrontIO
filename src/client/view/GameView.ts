@@ -38,6 +38,7 @@ import type { PlayerCard } from "@openfront/shared/PlayerCardSchemas";
 import { PlayerCosmetics, WirePlayer } from "@openfront/shared/WireSchemas";
 import { computeAllianceClusters } from "../render/frame/derive/AllianceClusters";
 import { extractAttackRings } from "../render/frame/derive/AttackRings";
+import { extractDigIns } from "../render/frame/derive/DigIns";
 import { extractNukeTelegraphs } from "../render/frame/derive/NukeTelegraphs";
 import { computePlayerStatus } from "../render/frame/derive/PlayerStatus";
 import { buildRelationMatrix } from "../render/frame/derive/RelationMatrix";
@@ -224,6 +225,7 @@ export class GameView implements GameLike {
       relationsDirty: false,
       allianceClusters: new Map(),
       nukeTelegraphs: [],
+      digIns: [],
       attackRings: [],
       structuresDirty: false,
     };
@@ -594,6 +596,14 @@ export class GameView implements GameLike {
       f.relationSize,
       this.motion.gridPlans(),
       gu.tick,
+    );
+    f.digIns = extractDigIns(
+      this._playerStates,
+      this._map.width(),
+      this._config.digInRange(),
+      this._myPlayer?.smallID() ?? 0,
+      f.relationMatrix,
+      f.relationSize,
     );
     f.attackRings = this._myPlayer
       ? extractAttackRings(

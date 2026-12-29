@@ -150,6 +150,7 @@ export function makePlayerUpdate(
     hasSpawned: true,
     betrayals: 0,
     lastDeleteUnitTick: 0,
+    digInTile: null,
     isLobbyCreator: false,
     ...overrides,
   };

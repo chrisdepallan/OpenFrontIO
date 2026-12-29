@@ -361,6 +361,8 @@ export interface RenderSettings {
     allyColorG: number;
     allyColorB: number;
   };
+  /** Circles marking dug-in ground; same knobs as nukeTelegraph. */
+  digIn: RenderSettings["nukeTelegraph"];
   moveIndicator: {
     startRadius: number; // screen px — initial distance from center
     chevronSize: number; // screen px — wing span

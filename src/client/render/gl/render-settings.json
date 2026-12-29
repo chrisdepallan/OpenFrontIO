@@ -296,6 +296,25 @@
     "allyColorG": 1,
     "allyColorB": 0
   },
+  "digIn": {
+    "strokeWidth": 0.5,
+    "dashLen": 4,
+    "gapLen": 3,
+    "rotationSpeed": 0,
+    "baseAlpha": 0.7,
+    "pulseAmplitude": 0.05,
+    "pulseSpeed": 2,
+    "fillAlphaOffset": 0.5,
+    "colorR": 1,
+    "colorG": 0.55,
+    "colorB": 0.1,
+    "selfColorR": 0.3,
+    "selfColorG": 0.8,
+    "selfColorB": 1,
+    "allyColorR": 0.3,
+    "allyColorG": 0.8,
+    "allyColorB": 1
+  },
   "moveIndicator": {
     "startRadius": 13,
     "chevronSize": 5,

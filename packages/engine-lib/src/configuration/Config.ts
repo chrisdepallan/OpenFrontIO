@@ -190,9 +190,20 @@ export class Config {
       (this._gameConfig.disableAlliances ?? false)
     );
   }
-  /** Whether players may aim an attack at a tile (a blitz). */
+  /** Whether players may aim an attack at a tile (a blitz), and dig in. */
   blitzkrieg(): boolean {
     return this._gameConfig.blitzkrieg ?? false;
+  }
+  /** How far from its centre digging in protects the ground, in tiles. */
+  digInRange(): number {
+    return 15;
+  }
+  digInDuration(): Tick {
+    return 20 * 10; // 20 seconds
+  }
+  /** The share of their troops a player sends to dig in. */
+  digInTroopShare(): number {
+    return 0.1;
   }
   isRandomSpawn(): boolean {
     return this._gameConfig.randomSpawn;

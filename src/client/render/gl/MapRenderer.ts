@@ -411,6 +411,10 @@ export class MapRenderer {
   }
 
   /** Update in-flight nuke target telegraph circles. */
+  updateDigIns(data: NukeTelegraphData[]): void {
+    this.renderer?.updateDigIns(data);
+  }
+
   updateNukeTelegraphs(data: NukeTelegraphData[]): void {
     this.renderer?.updateNukeTelegraphs(data);
   }

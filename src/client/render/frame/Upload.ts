@@ -41,6 +41,7 @@ export interface FrameUploadTarget {
   applyBonusEvents(events: BonusEvent[]): void;
   updateAttackRings(rings: AttackRingInput[]): void;
   updateNukeTelegraphs(data: NukeTelegraphData[]): void;
+  updateDigIns(data: NukeTelegraphData[]): void;
   updateNames(
     names: ReadonlyMap<string, NameEntry>,
     players: ReadonlyMap<number, PlayerState>,
@@ -112,6 +113,7 @@ export function uploadFrameData(
   // --- Attack rings + nuke telegraphs ---
   view.updateAttackRings(frame.attackRings);
   view.updateNukeTelegraphs(frame.nukeTelegraphs);
+  view.updateDigIns(frame.digIns);
 
   // --- Names + player status ---
   view.updateNames(

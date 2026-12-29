@@ -76,6 +76,8 @@ export interface FrameData {
   readonly relationsDirty: boolean;
   readonly allianceClusters: ReadonlyMap<number, number>;
   readonly nukeTelegraphs: NukeTelegraphData[];
+  /** Ground players are dug in on. */
+  readonly digIns: NukeTelegraphData[];
   readonly attackRings: AttackRingInput[];
   /** True when structures changed this tick (added/removed/level change). */
   readonly structuresDirty: boolean;

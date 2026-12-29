@@ -497,6 +497,10 @@ export interface Player extends PlayerLike {
   donateGold(recipient: Player, gold: Gold): boolean;
   canDeleteUnit(): boolean;
   recordDeleteUnit(): void;
+  // The centre of the ground this player is dug in on, null when they aren't.
+  digInTile(): TileRef | null;
+  setDigInTile(tile: TileRef | null): void;
+  isDugInAt(tile: TileRef): boolean;
   canEmbargoAll(): boolean;
   recordEmbargoAll(): void;
 

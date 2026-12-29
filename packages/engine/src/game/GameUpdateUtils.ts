@@ -62,6 +62,7 @@ export function diffPlayerUpdate(
     prev.spawnTile === next.spawnTile &&
     prev.betrayals === next.betrayals &&
     prev.lastDeleteUnitTick === next.lastDeleteUnitTick &&
+    prev.digInTile === next.digInTile &&
     prev.isLobbyCreator === next.isLobbyCreator &&
     prev.playable === next.playable &&
     numberArrayEqual(prev.allies, next.allies) &&
@@ -130,6 +131,7 @@ export function diffPlayerUpdate(
     "lastDeleteUnitTick",
     prev.lastDeleteUnitTick === next.lastDeleteUnitTick,
   );
+  setIfDifferent("digInTile", prev.digInTile === next.digInTile);
   setIfDifferent("isLobbyCreator", prev.isLobbyCreator === next.isLobbyCreator);
   setIfDifferent("playable", prev.playable === next.playable);
   setIfDifferent("allies", numberArrayEqual(prev.allies, next.allies));

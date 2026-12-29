@@ -50,7 +50,8 @@ export type Intent =
   | ToggleGameStartTimer
   | SetLobbyScenarioIntent
   | CrowdControlIntent
-  | SetLobbyMapIntent;
+  | SetLobbyMapIntent
+  | DigInIntent;
 
 export type AttackIntent = z.infer<typeof AttackIntentSchema>;
 export type CancelAttackIntent = z.infer<typeof CancelAttackIntentSchema>;
@@ -78,6 +79,7 @@ export type MarkDisconnectedIntent = z.infer<
 export type AllianceExtensionIntent = z.infer<
   typeof AllianceExtensionIntentSchema
 >;
+export type DigInIntent = z.infer<typeof DigInIntentSchema>;
 export type DeleteUnitIntent = z.infer<typeof DeleteUnitIntentSchema>;
 export type KickPlayerIntent = z.infer<typeof KickPlayerIntentSchema>;
 export type TogglePauseIntent = z.infer<typeof TogglePauseIntentSchema>;
@@ -378,7 +380,8 @@ export const GameConfigSchema = z.compile(
     // Made by a matchmaking queue. Set on casual (unrated) 1v1/2v2 matches,
     // which have no rankedType but play by the ranked rules (MatchRules.ts).
     matchmade: z.boolean().optional(),
-    // Lets players aim an attack at a tile (AttackIntent.focusTile).
+    // Lets players aim an attack at a tile (AttackIntent.focusTile), and dig
+    // in around one of their own (DigInIntent).
     blitzkrieg: z.boolean().nullable().optional(),
   }),
 );
@@ -461,6 +464,13 @@ export const AttackIntentSchema = z.object({
   // Blitz: push down a narrow corridor to this tile instead of along the
   // whole border. Ignored unless the game has `blitzkrieg` on.
   focusTile: zb.uint().optional(),
+});
+
+// Hold the ground around one of the player's own tiles for a while. Ignored
+// unless the game has `blitzkrieg` on.
+export const DigInIntentSchema = z.object({
+  type: z.literal("dig_in"),
+  tile: zb.uint(),
 });
 
 export const SpawnIntentSchema = z.object({
@@ -761,6 +771,7 @@ export const IntentSchema = z.compile(
     SetLobbyScenarioIntentSchema,
     CrowdControlIntentSchema,
     SetLobbyMapIntentSchema,
+    DigInIntentSchema,
   ]),
 );
 

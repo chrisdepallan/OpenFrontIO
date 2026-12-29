@@ -197,6 +197,7 @@ export class PlayerImpl implements Player {
 
   private lastDeleteUnitTick: Tick = -1;
   private lastEmbargoAllTick: Tick = -1;
+  private _digInTile: TileRef | null = null;
 
   public _incomingAttacks: Attack[] = [];
   public _outgoingAttacks: Attack[] = [];
@@ -424,6 +425,7 @@ export class PlayerImpl implements Player {
       spawnTile: this._spawnTile,
       betrayals: this._betrayalCount,
       lastDeleteUnitTick: this.lastDeleteUnitTick,
+      digInTile: this._digInTile,
       isLobbyCreator: this.isLobbyCreator(),
       playable: this._playable,
     };
@@ -1226,6 +1228,22 @@ export class PlayerImpl implements Player {
 
   recordDeleteUnit(): void {
     this.lastDeleteUnitTick = this.mg.ticks();
+  }
+
+  digInTile(): TileRef | null {
+    return this._digInTile;
+  }
+
+  setDigInTile(tile: TileRef | null): void {
+    this._digInTile = tile;
+  }
+
+  isDugInAt(tile: TileRef): boolean {
+    if (this._digInTile === null) return false;
+    const range = this.mg.config().digInRange();
+    return (
+      this.mg.euclideanDistSquared(tile, this._digInTile) <= range * range
+    );
   }
 
   canEmbargoAll(): boolean {
@@ -2057,6 +2075,7 @@ export class PlayerImpl implements Player {
       relations: [...this.relations].map(([p, r]) => [w.player(p), r]),
       lastDeleteUnitTick: this.lastDeleteUnitTick,
       lastEmbargoAllTick: this.lastEmbargoAllTick,
+      digInTile: this._digInTile,
       incomingAttacks: this._incomingAttacks.map((a) => w.attack(a)),
       outgoingAttacks: this._outgoingAttacks.map((a) => w.attack(a)),
       outgoingLandAttacks: this._outgoingLandAttacks.map((a) => w.attack(a)),
@@ -2135,6 +2154,7 @@ export class PlayerImpl implements Player {
     );
     this.lastDeleteUnitTick = s.lastDeleteUnitTick;
     this.lastEmbargoAllTick = s.lastEmbargoAllTick;
+    this._digInTile = s.digInTile;
     this._incomingAttacks = s.incomingAttacks.map((i) => r.attack(i));
     this._outgoingAttacks = s.outgoingAttacks.map((i) => r.attack(i));
     this._outgoingLandAttacks = s.outgoingLandAttacks.map((i) => r.attack(i));
@@ -2160,10 +2180,12 @@ export class PlayerImpl implements Player {
 
 export const PlayerSnapshot = snapshotType({
   name: "Player",
-  version: 2,
+  version: 3,
   migrations: {
     // v1 had no scenario nations, so none was playable.
     1: (d) => ({ ...d, playable: false }),
+    // v3 added digging in.
+    2: (d) => ({ ...d, digInTile: null }),
   },
   schema: z.object({
     smallID: zInt(),
@@ -2209,6 +2231,7 @@ export const PlayerSnapshot = snapshotType({
     relations: z.array(z.tuple([zPlayerRef(), zNum()])),
     lastDeleteUnitTick: zInt(),
     lastEmbargoAllTick: zInt(),
+    digInTile: zTile().nullable(),
     incomingAttacks: z.array(zRef()),
     outgoingAttacks: z.array(zRef()),
     outgoingLandAttacks: z.array(zRef()),

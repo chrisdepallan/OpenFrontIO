@@ -1818,6 +1818,16 @@ export class UserSettingModal extends BaseModal {
       ></setting-keybind>
 
       <setting-keybind
+        action="digIn"
+        label=${translateText("user_setting.dig_in")}
+        description=${translateText("user_setting.dig_in_desc")}
+        defaultKey=${this.defaultKeybinds.digIn}
+        .value=${this.getKeyValue("digIn")}
+        .display=${this.getKeyChar("digIn")}
+        @change=${this.handleKeybindChange}
+      ></setting-keybind>
+
+      <setting-keybind
         action="retaliateAttack"
         label=${translateText("user_setting.retaliate_attack")}
         description=${translateText("user_setting.retaliate_attack_desc")}

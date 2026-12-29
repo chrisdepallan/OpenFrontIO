@@ -36,6 +36,7 @@ const blitzIcon = assetUrl("images/BlitzIconWhite.svg");
 const boatIcon = assetUrl("images/BoatIconWhite.svg");
 const buildIcon = assetUrl("images/BuildIconWhite.svg");
 const chatIcon = assetUrl("images/ChatIconWhite.svg");
+const digInIcon = assetUrl("images/DigInIconWhite.svg");
 const donateGoldIcon = assetUrl("images/DonateGoldIconWhite.svg");
 const donateTroopIcon = assetUrl("images/DonateTroopIconWhite.svg");
 const emojiIcon = assetUrl("images/EmojiIconWhite.svg");
@@ -106,6 +107,7 @@ export const COLORS = {
   target: "#ef4444",
   attack: "#ef4444",
   blitz: "#ea580c",
+  digIn: "#0369a1",
   infoDetails: "#7f8c8d",
   infoEmoji: "#fbbf24",
   trade: "#0891b2",
@@ -636,6 +638,24 @@ export const attackMenuElement: MenuElement = {
   },
 };
 
+/** Takes the alliance slot, which does nothing on the player's own land. */
+export const digInMenuElement: MenuElement = {
+  id: Slot.Ally,
+  name: "dig_in",
+  disabled: (params: MenuElementParams) =>
+    params.game.inSpawnPhase() || params.myPlayer.digInTile() !== null,
+  icon: digInIcon,
+  color: COLORS.digIn,
+  tooltipKeys: [
+    { key: "radial_menu.dig_in_title", className: "title" },
+    { key: "radial_menu.dig_in_description", className: "description" },
+  ],
+  action: (params: MenuElementParams) => {
+    params.playerActionHandler.handleDigIn(params.tile);
+    params.closeMenu();
+  },
+};
+
 const donateGoldRadialElement: MenuElement = {
   id: Slot.Attack,
   name: "radial_donate_gold",
@@ -838,7 +858,13 @@ export const rootMenuElement: MenuElement = {
     const menuItems: (MenuElement | null)[] = [
       infoMenuElement,
       ...(isOwnTerritory
-        ? [deleteUnitElement, allyRequestElement, buildMenuElement]
+        ? [
+            deleteUnitElement,
+            params.game.config().blitzkrieg()
+              ? digInMenuElement
+              : allyRequestElement,
+            buildMenuElement,
+          ]
         : [
             isAllied && !isDisconnected ? allyBreakElement : boatMenuElement,
             inExtensionWindow ? allyExtendElement : allyRequestElement,

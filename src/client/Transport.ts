@@ -202,6 +202,10 @@ export class SendDeleteUnitIntentEvent implements GameEvent {
   constructor(public readonly unitId: number) {}
 }
 
+export class SendDigInIntentEvent implements GameEvent {
+  constructor(public readonly tile: TileRef) {}
+}
+
 export class SendCrowdControlIntentEvent implements GameEvent {
   constructor(
     public readonly effect: CrowdControlGameEffect,
@@ -387,6 +391,10 @@ export class Transport {
 
     this.subscribe(SendDeleteUnitIntentEvent, (e) =>
       this.onSendDeleteUnitIntent(e),
+    );
+
+    this.subscribe(SendDigInIntentEvent, (e) =>
+      this.sendIntent({ type: "dig_in", tile: e.tile }),
     );
 
     this.subscribe(SendCrowdControlIntentEvent, (e) =>
