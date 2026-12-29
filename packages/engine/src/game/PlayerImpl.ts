@@ -1241,9 +1241,7 @@ export class PlayerImpl implements Player {
   isDugInAt(tile: TileRef): boolean {
     if (this._digInTile === null) return false;
     const range = this.mg.config().digInRange();
-    return (
-      this.mg.euclideanDistSquared(tile, this._digInTile) <= range * range
-    );
+    return this.mg.euclideanDistSquared(tile, this._digInTile) <= range * range;
   }
 
   canEmbargoAll(): boolean {
